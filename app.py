@@ -73,11 +73,13 @@ with tab1:
             "closeness": "Closeness",
             "similarity": st.column_config.ProgressColumn("Similarity", min_value=0, max_value=1, format="%.2f"),
             "xgd_pm": st.column_config.NumberColumn("xG diff", format="%.2f"),
-            "xgd_gap": st.column_config.NumberColumn("xG diff gap", format="%+.2f"),
+            "xgd_gap": st.column_config.NumberColumn("xG diff gap vs selected team", format="%+.2f"),
         },
     )
-    st.caption("Similarity = 1 − distance / 5, where 5 is the typical distance between two random team-seasons. "
-               "xG diff gap = the twin's xG difference per match minus the selected team's.")
+    st.caption("xG diff = expected goals created minus conceded, per match (higher is better). "
+           "'xG diff gap vs. selected team' = the twin's xG diff minus the selected team's: "
+           "positive means the twin was better, negative means it was worse. "
+           "Similarity = 1 − distance / 5, where 5 is the typical distance between two random team-seasons.")
 
 # ---------- tab 2 ----------
 with tab2:
