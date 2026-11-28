@@ -26,6 +26,9 @@ def load():
 
 df = load()
 df["label"] = df.team + " " + df.season
+LEAGUES = {"eng": "Premier League", "esp": "La Liga", "ita": "Serie A",
+           "ger": "Bundesliga", "fra": "Ligue 1"}
+df["comp"] = df.comp.map(LEAGUES).fillna(df.comp)
 
 # ---------- sidebar ----------
 teams = sorted(df.team.unique())
@@ -123,9 +126,13 @@ with tab3:
         text=[f"{team} {season}"], textposition="bottom center"))
 
     fig.update_layout(
-        height=650, margin=dict(t=30, r=60),
-        xaxis_title="S1: direct play  ←  →  possession build-up",
-        yaxis_title="S2: drive into the box (provisional)")
+        height=650, margin=dict(t=30, r=60, b=90, l=90),
+        xaxis_title=("S1: direct play ← → possession build-up"
+                     "<br><sup>← long balls, crosses, fouls, headed shots"
+                     "  |  passes, accuracy, dribbles, through balls →</sup>"),
+        yaxis_title=("S2: drive into the box (provisional)"
+                     "<br><sup>↑ box entries, progressive passes, "
+                     "final-third passes, box shots</sup>"))
     st.plotly_chart(fig, use_container_width=True)
     st.caption("Twins are chosen using all 16 features, so they won't all look equally close on this 2D view. "
                "Colour shows the real distance. S1 correlates about 0.77 with xG difference, "
