@@ -113,7 +113,7 @@ with tab3:
         marker=dict(
             size=12, color=out.distance, colorscale="Turbo_r", showscale=True,
             colorbar=dict(title=dict(text="Dist.", font=dict(size=10)),
-                          thickness=8, len=0.35, x=1.01, y=0.8,
+                          thickness=8, len=0.35, x=1.01, y=0.3,
                           tickfont=dict(size=9)),
             line=dict(width=1, color="white"))))
 
