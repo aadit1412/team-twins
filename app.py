@@ -92,49 +92,44 @@ with tab2:
 
 # ---------- tab 3 ----------
 with tab3:
-    opts = {"S1: direct play ← → possession": "S1",
-            "S2: drive into the box": "S2",
-            "xG difference / match": "xgd_pm"}
-    opts.update({name: key for key, name in LABELS.items()})
-    c1, c2, c3 = st.columns([2, 2, 1])
-    xl = c1.selectbox("X axis", list(opts), index=0)
-    yl = c2.selectbox("Y axis", list(opts), index=1)
-    lines = c3.checkbox("Lines", value=True)
-    xc, yc = opts[xl], opts[yl]
-
     fig = go.Figure()
     fig.add_trace(go.Scatter(
-        x=df[xc], y=df[yc], mode="markers", name="All team-seasons",
+        x=df.S1, y=df.S2, mode="markers", name="All team-seasons",
         marker=dict(size=5, color="#4b5563", opacity=0.45),
         text=df.label, hoverinfo="text"))
 
-    if lines:
-        lx, ly = [], []
-        for _, r in out.iterrows():
-            lx += [df[xc][i], r[xc], None]
-            ly += [df[yc][i], r[yc], None]
-        fig.add_trace(go.Scatter(x=lx, y=ly, mode="lines", showlegend=False,
-                                 line=dict(width=1, color="rgba(250,204,21,0.35)"),
-                                 hoverinfo="skip"))
+    lx, ly = [], []
+    for _, r in out.iterrows():
+        lx += [df.S1[i], r.S1, None]
+        ly += [df.S2[i], r.S2, None]
+    fig.add_trace(go.Scatter(
+        x=lx, y=ly, mode="lines", showlegend=False, hoverinfo="skip",
+        line=dict(width=1, color="rgba(250,204,21,0.35)")))
 
     fig.add_trace(go.Scatter(
-        x=out[xc], y=out[yc], name="Twins",
+        x=out.S1, y=out.S2, name="Twins",
         mode="markers+text" if len(out) <= 8 else "markers",
         text=out.label, textposition="top center", hoverinfo="text",
-        marker=dict(size=12, color=out.distance, colorscale="Turbo_r",
-                    showscale=True, colorbar=dict(title="Distance"),
-                    line=dict(width=1, color="white"))))
+        marker=dict(
+            size=12, color=out.distance, colorscale="Turbo_r", showscale=True,
+            colorbar=dict(title=dict(text="Dist.", font=dict(size=10)),
+                          thickness=8, len=0.35, x=1.01, y=0.8,
+                          tickfont=dict(size=9)),
+            line=dict(width=1, color="white"))))
 
     fig.add_trace(go.Scatter(
-        x=[df[xc][i]], y=[df[yc][i]], mode="markers+text", name="Selected",
+        x=[df.S1[i]], y=[df.S2[i]], mode="markers+text", name="Selected",
         marker=dict(size=18, color="#facc15", line=dict(width=2, color="white")),
         text=[f"{team} {season}"], textposition="bottom center"))
 
-    fig.update_layout(height=680, xaxis_title=xl, yaxis_title=yl, margin=dict(t=30))
+    fig.update_layout(
+        height=650, margin=dict(t=30, r=60),
+        xaxis_title="S1: direct play  ←  →  possession build-up",
+        yaxis_title="S2: drive into the box (provisional)")
     st.plotly_chart(fig, use_container_width=True)
-    st.caption("Twins are chosen using all 16 features, so on any two-axis view they will not look equally close. "
-               "The colour shows the real 16-feature distance. S1 correlates about 0.77 with xG difference, "
-               "so left to right on the style map partly means weaker to stronger.")
+    st.caption("Twins are chosen using all 16 features, so they won't all look equally close on this 2D view. "
+               "Colour shows the real distance. S1 correlates about 0.77 with xG difference, "
+               "so left to right partly means weaker to stronger.")
 
 # ---------- tab 4 ----------
 with tab4:
